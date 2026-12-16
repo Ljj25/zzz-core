@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>绝区零：新艾利都母猪绳网 · 云端热更状态台</title>
+<style>
+  :root { --bg:#0d0e13; --card:#151720; --line:#282b3a; --volt:#d8fa00; --cyan:#00e5ff; --pink:#ff2a7a; --txt:#f1f5f9; --mut:#94a3b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 16px 48px; background:radial-gradient(circle at top right,rgba(216,250,0,0.08),transparent 42%), var(--bg); color:var(--txt); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; }
+  .hd { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:18px 20px; border-radius:16px; background:var(--card); border:1.5px solid rgba(216,250,0,0.45); box-shadow:0 12px 32px rgba(0,0,0,0.45); }
+  .badge { display:inline-block; background:var(--volt); color:#000; font-weight:900; font-size:11px; padding:3px 9px; border-radius:999px; letter-spacing:0.06em; }
+  h1 { margin:6px 0 4px; font-size:20px; font-weight:900; }
+  .sub { font-size:12.5px; color:var(--mut); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .k { font-size:11.5px; color:var(--mut); font-weight:700; }
+  .v { font-size:20px; font-weight:900; margin-top:4px; color:var(--volt); }
+  .v.cyan { color:var(--cyan); }
+  .v.pink { color:var(--pink); }
+  .sec { margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .sec h2 { margin:0 0 10px; font-size:14.5px; color:var(--volt); }
+  ul { margin:0; padding-left:18px; line-height:1.7; font-size:13px; color:#e2e8f0; }
+  .glist { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
+  .gitem { background:#101219; border:1px solid #262938; border-radius:10px; padding:10px 12px; }
+  .gtitle { font-size:13px; font-weight:800; color:#fff; }
+  .gtag { display:inline-block; margin-top:4px; font-size:11px; padding:1px 7px; border-radius:999px; background:rgba(255,42,122,0.16); color:#ff70a6; border:1px solid rgba(255,42,122,0.4); }
+  .gdesc { margin-top:6px; font-size:12px; color:var(--mut); line-height:1.5; }
+  code { background:#0b0c10; padding:2px 6px; border-radius:6px; color:var(--cyan); font-size:12px; word-break:break-all; }
+  .ok { color:#4ade80; font-weight:800; }
+  .err { color:#f87171; font-weight:800; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div>
+      <span class="badge">INTER-KNOT // CLOUD HOT-UPDATE</span>
+      <h1>绝区零：新艾利都母猪绳网 · 云端热更源</h1>
+      <div class="sub">GitHub 公开托管 × Cloudflare Pages 全球静态加速 · 零隐私采集</div>
+    </div>
+    <div id="status" class="ok">⏳ 正在检测 version.json...</div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="k">前端主程序版本</div><div class="v" id="v-app">-</div><div class="sub" id="v-sha">SHA-256: -</div></div>
+    <div class="card"><div class="k">云端扩展开场白</div><div class="v pink" id="v-greet">-</div><div class="sub" id="v-gver">版本: -</div></div>
+    <div class="card"><div class="k">官方世界书基线</div><div class="v cyan" id="v-wb">-</div><div class="sub" id="v-wver">版本: -</div></div>
+  </div>
+
+  <div class="sec">
+    <h2>📋 最新更新日志</h2>
+    <ul id="changelog"><li>加载中...</li></ul>
+  </div>
+
+  <div class="sec">
+    <h2>🔥 已上线云端高张力开场白预览</h2>
+    <div class="glist" id="glist">加载中...</div>
+  </div>
+
+  <div class="sec">
+    <h2>🔗 在酒馆控制台填写的热更基址</h2>
+    <div class="sub">复制当前站点的根地址：<code id="origin-url">-</code>（在绳网大厅 → 控制台 → 云端热更中心 填入即可）</div>
+  </div>
+</div>
+<script>
+document.getElementById('origin-url').textContent = location.origin;
+fetch('./version.json?t=' + Date.now()).then(r => {
+  if(!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}).then(async v => {
+  document.getElementById('status').textContent = '✅ 服务在线 · 更新于 ' + (v.updatedAt || '-');
+  document.getElementById('v-app').textContent = 'v' + (v.appVersion || '-');
+  document.getElementById('v-sha').textContent = 'SHA-256: ' + String(v.appSha256 || '').slice(0, 16) + '…';
+  document.getElementById('v-greet').textContent = (v.greetingsCount || 0) + ' 篇';
+  document.getElementById('v-gver').textContent = '版本: v' + (v.greetingsVersion || '-');
+  document.getElementById('v-wb').textContent = (v.worldbookCount || 0) + ' 条';
+  document.getElementById('v-wver').textContent = '版本: v' + (v.worldbookVersion || '-');
+  const cl = document.getElementById('changelog');
+  cl.innerHTML = (v.changelog || []).map(x => '<li>' + x.replace(/</g,'&lt;') + '</li>').join('') || '<li>暂无日志</li>';
+  try {
+    const gr = await fetch('./' + v.greetingsUrl + '?t=' + Date.now()).then(r => r.json());
+    const items = gr.items || [];
+    document.getElementById('glist').innerHTML = items.map(it =>
+      '<div class="gitem"><div class="gtitle">' + it.badge + ' · ' + it.title + '</div>' +
+      '<span class="gtag">' + it.character + ' · ' + it.faction + ' · Daze ' + it.daze + '</span>' +
+      '<div class="gdesc">' + it.summary + '</div></div>'
+    ).join('') || '暂无云端开场白';
+  } catch(e) {
+    document.getElementById('glist').textContent = '开场白列表读取失败: ' + e;
+  }
+}).catch(e => {
+  const st = document.getElementById('status');
+  st.className = 'err';
+  st.textContent = '❌ 检测失败: ' + e.message;
+});
+</script>
+</body>
+</html>
