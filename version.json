@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "appVersion": "1.4.0",
-  "appUrl": "dist/app.v1.4.0.js",
-  "appSha256": "7ad73e31593676995bba21351d2867ddca265c49f4235b34c98220cb08bb4cac",
-  "appSize": 504335,
+  "appVersion": "1.4.1",
+  "appUrl": "dist/app.v1.4.1.js",
+  "appSha256": "a511d399a0f80e5238707af477aaf55215a74d45529995d356ae5afa6e117ab8",
+  "appSize": 506972,
   "greetingsVersion": "1.4.2",
   "greetingsUrl": "data/greetings.json",
   "greetingsCount": 20,
   "worldbookVersion": "1.4.0",
   "worldbookUrl": "data/worldbook.json",
   "worldbookCount": 117,
-  "updatedAt": "2026-12-16 22:09:09",
+  "updatedAt": "2026-12-16 23:48:47",
   "changelog": [
-    "v1.4.2 云端大扩容：新增第二批 14 篇档位②高张力单人开场白（奥菲丝/爱芮/伊德海莉/扳机/柏妮思/希希芙/月城柳/蕾/南宫羽/波可娜/叶瞬光/丽娜/耀嘉音/露西），云端高张力专场扩充至 20 篇！",
-    "v1.4.1 修复 6 篇首批云端开场白 {{user}} 反引号排版",
-    "v1.4.0 云端全量热更系统上线（首批 6 篇高张力单人开场白 + 117 条官方世界书基线）"
+    "v1.4.1 前端热更：全面支持云端开场白 C01~C20 的本地/云端宽屏插图横幅、传送台卡片缩略图、顶部云端页码显示，并顺手修复剧场模式开场白背景图加载",
+    "v1.4.2 云端大扩容：云端高张力单人开场白已扩容至 20 篇（C01~C20）",
+    "v1.4.0 云端全量热更系统上线"
   ]
 }
