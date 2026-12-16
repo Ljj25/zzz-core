@@ -4,16 +4,15 @@
   "appUrl": "dist/app.v1.4.0.js",
   "appSha256": "7ad73e31593676995bba21351d2867ddca265c49f4235b34c98220cb08bb4cac",
   "appSize": 504335,
-  "greetingsVersion": "1.4.0",
+  "greetingsVersion": "1.4.1",
   "greetingsUrl": "data/greetings.json",
   "greetingsCount": 6,
   "worldbookVersion": "1.4.0",
   "worldbookUrl": "data/worldbook.json",
   "worldbookCount": 117,
-  "updatedAt": "2026-12-16 21:25:30",
+  "updatedAt": "2026-12-16 21:51:39",
   "changelog": [
-    "v1.4.0 云端全量热更系统上线（GitHub 公开透明托管 × Cloudflare Pages 加速）",
-    "云端新增 6 篇档位②高张力 1v1 单人开场白（席德 / 琉音 / 伊芙琳 / 格莉丝 / 薇薇安 / 德蕾琪娜）",
-    "支持 SHA-256 完整性校验、本地全量离线兜底、世界书安全增量同步与一键回退内置版"
+    "v1.4.1 热更修复：移除 6 篇云端高张力开场白中 {{user}} 周围多余的 Markdown 代码反引号，恢复自然正文排版",
+    "v1.4.0 云端全量热更系统上线（6 篇高张力单人开场白 + 117 条官方世界书增量同步）"
   ]
 }
