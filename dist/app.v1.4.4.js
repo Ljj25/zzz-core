@@ -1802,6 +1802,54 @@ function addEntryToBucket(bucket, tier, sub, entry){
   else bucket.sfwCount += 1;
 }
 
+
+const ZZZ_SFW_FIXED_ORDER = ['日常', '默认', '根目录', '(默认)', '娇羞', '微乱'];
+const ZZZ_NSFW_PRE_SPECIAL_ORDER = ['半脱诱惑', '口交', '乳交', '传教士', '女上位', '后入', '抵墙站立', '足交'];
+const ZZZ_SPECIAL_NSFW_SET = new Set([
+  '特训反绑', '跨屏出框', '悬浮授乳', '街机赌约', '玄墨缚乳', '浴池触缠', '沙盘失守', '绞索紧缚',
+  '金库支票', '油箱骑乘', '泪眼应援', '镜前一字', '丝缚反噬', '握角记档', '抱熊谢罪', '明心剑鞘',
+  '围裙温存', '竖琴发声', '休眠偷欢', '账本抵债', '戴机踩点', '蟒尾锁腰', '马尾缰绳', '机甲胸舱',
+  '星图悬肏', '卧姿校枪', '定力修行', '融雪破冰', '桌下密电', '问询失守', '骑士特训', '吧台特调',
+  '裸足足交', '揪尾马步', '蒙面尾交', '辉金充能', '重卡卧铺', '符纸驱魔', '风衣藏兔', '怕鬼抱肏',
+  '直播偷欢', '捏颈发情', '蓝图悬肏', '专线偷欢', '暗幕忍吟', '正面深入', '团扇遮羞', '茶会定力',
+  '后台试麦', '政务偷欢', '校服偷情', '鬼角喂奶', '超频快充', '光茧充能', '阳伞偷欢', '炮塔校准',
+  '门外偷欢', '零号过载', '琴键凌辱', '过热散热'
+]);
+
+function zzzSortCgSubKeys(keys, tier){
+  const list = Array.isArray(keys) ? keys.slice() : [];
+  if(tier === 'sfw'){
+    const extraOrder = ['皮肤', '私服', '其他'];
+    return list.sort((a, b) => {
+      const rank = k => {
+        const i = ZZZ_SFW_FIXED_ORDER.indexOf(k);
+        if(i >= 0) return i;
+        const e = extraOrder.indexOf(k);
+        if(e >= 0) return 100 + e;
+        return 200;
+      };
+      const ra = rank(a), rb = rank(b);
+      if(ra !== rb) return ra - rb;
+      return String(a).localeCompare(String(b), 'zh-CN');
+    });
+  }
+  const extraOrder = ['皮肤', '其他'];
+  return list.sort((a, b) => {
+    const rank = k => {
+      const i = ZZZ_NSFW_PRE_SPECIAL_ORDER.indexOf(k);
+      if(i >= 0) return i;
+      if(ZZZ_SPECIAL_NSFW_SET.has(k)) return 50;
+      if(k === '高潮余韵') return 60;
+      const e = extraOrder.indexOf(k);
+      if(e >= 0) return 100 + e;
+      return 200;
+    };
+    const ra = rank(a), rb = rank(b);
+    if(ra !== rb) return ra - rb;
+    return String(a).localeCompare(String(b), 'zh-CN');
+  });
+}
+
 function buildCgIndexFromItems(rawItems, skippedList){
   clearCgBlobCache();
   const singles = {};
@@ -1842,12 +1890,16 @@ function buildCgIndexFromItems(rawItems, skippedList){
     }
   });
 
-  // Sort entries stably by filename within each sub-category
+  // Sort sub-categories by v1.4 fixed template order & entries stably by filename
   const sortBucket = b => {
     ['sfw', 'nsfw'].forEach(t => {
-      Object.keys(b[t]).forEach(k => {
+      const sortedKeys = zzzSortCgSubKeys(Object.keys(b[t]), t);
+      const rebuilt = {};
+      sortedKeys.forEach(k => {
         b[t][k].sort((a, c) => String(a.name || '').localeCompare(String(c.name || ''), 'zh-CN', { numeric: true }));
+        rebuilt[k] = b[t][k];
       });
+      b[t] = rebuilt;
     });
   };
   Object.values(singles).forEach(sortBucket);
@@ -7466,17 +7518,10 @@ function vnIsNsfwPoseKey(pk){
 function vnBuildPoseOptions(tab, allowNsfw){
   const opts = [];
   if(!tab) return opts;
-  const sfwOrder = ['日常', '默认', '根目录', '(默认)', '娇羞', '微乱', '皮肤', '私服', '其他'];
-  const sfwSubs = Object.keys(tab.sfw || {})
-    .filter(sub => Array.isArray(tab.sfw[sub]) && tab.sfw[sub].length)
-    .sort((a, b) => {
-      const ra = sfwOrder.indexOf(a);
-      const rb = sfwOrder.indexOf(b);
-      const ga = ra >= 0 ? ra : 50;
-      const gb = rb >= 0 ? rb : 50;
-      if(ga !== gb) return ga - gb;
-      return a.localeCompare(b, 'zh-CN');
-    });
+  const sfwSubs = zzzSortCgSubKeys(
+    Object.keys(tab.sfw || {}).filter(sub => Array.isArray(tab.sfw[sub]) && tab.sfw[sub].length),
+    'sfw'
+  );
 
   const hasRichSfw = sfwSubs.length > 1 || sfwSubs.some(s => s === '娇羞' || s === '微乱' || s === '皮肤' || s === '私服');
   if(hasRichSfw){
@@ -7509,19 +7554,13 @@ function vnBuildPoseOptions(tab, allowNsfw){
   }
 
   if(allowNsfw){
-    const stdOrder = ['半脱诱惑', '口交', '乳交', '传教士', '女上位', '后入', '抵墙站立', '足交', '高潮余韵'];
-    const nsfwSubs = Object.keys(tab.nsfw || {}).filter(sub => Array.isArray(tab.nsfw[sub]) && tab.nsfw[sub].length);
-    nsfwSubs.sort((a, b) => {
-      const ra = stdOrder.indexOf(a);
-      const rb = stdOrder.indexOf(b);
-      const ga = ra >= 0 ? ra : (a === '皮肤' ? 80 : (a === '其他' ? 90 : 50));
-      const gb = rb >= 0 ? rb : (b === '皮肤' ? 80 : (b === '其他' ? 90 : 50));
-      if(ga !== gb) return ga - gb;
-      return a.localeCompare(b, 'zh-CN');
-    });
+    const nsfwSubs = zzzSortCgSubKeys(
+      Object.keys(tab.nsfw || {}).filter(sub => Array.isArray(tab.nsfw[sub]) && tab.nsfw[sub].length),
+      'nsfw'
+    );
     nsfwSubs.forEach(sub => {
       const arr = tab.nsfw[sub];
-      const isSpecial = !stdOrder.includes(sub) && sub !== '皮肤' && sub !== '其他';
+      const isSpecial = ZZZ_SPECIAL_NSFW_SET.has(sub);
       opts.push({
         key: 'nsfw:' + sub,
         label: sub,
