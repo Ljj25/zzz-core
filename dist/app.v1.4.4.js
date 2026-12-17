@@ -1804,7 +1804,7 @@ function addEntryToBucket(bucket, tier, sub, entry){
 
 
 const ZZZ_SFW_FIXED_ORDER = ['日常', '默认', '根目录', '(默认)', '娇羞', '微乱'];
-const ZZZ_NSFW_PRE_SPECIAL_ORDER = ['半脱诱惑', '口交', '乳交', '传教士', '女上位', '后入', '抵墙站立', '足交'];
+const ZZZ_NSFW_PRE_SPECIAL_ORDER = ['半脱诱惑', '口交', '乳交', '传教士', '女上位', '后入', '抵墙站立', '足交', '高潮余韵'];
 const ZZZ_SPECIAL_NSFW_SET = new Set([
   '特训反绑', '跨屏出框', '悬浮授乳', '街机赌约', '玄墨缚乳', '浴池触缠', '沙盘失守', '绞索紧缚',
   '金库支票', '油箱骑乘', '泪眼应援', '镜前一字', '丝缚反噬', '握角记档', '抱熊谢罪', '明心剑鞘',
@@ -1838,8 +1838,7 @@ function zzzSortCgSubKeys(keys, tier){
     const rank = k => {
       const i = ZZZ_NSFW_PRE_SPECIAL_ORDER.indexOf(k);
       if(i >= 0) return i;
-      if(ZZZ_SPECIAL_NSFW_SET.has(k)) return 50;
-      if(k === '高潮余韵') return 60;
+      if(ZZZ_SPECIAL_NSFW_SET.has(k)) return 60;
       const e = extraOrder.indexOf(k);
       if(e >= 0) return 100 + e;
       return 200;
