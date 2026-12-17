@@ -1,17 +1,18 @@
 {
   "schema": 1,
-  "appVersion": "1.4.1",
-  "appUrl": "dist/app.v1.4.1.js",
-  "appSha256": "a511d399a0f80e5238707af477aaf55215a74d45529995d356ae5afa6e117ab8",
-  "appSize": 506972,
+  "appVersion": "1.4.2",
+  "appUrl": "dist/app.v1.4.2.js",
+  "appSha256": "435bc9fa7e745fa0e0c7b511140042216f7b734d5611a11914e5cd598a682d83",
+  "appSize": 555373,
   "greetingsVersion": "1.4.2",
   "greetingsUrl": "data/greetings.json",
   "greetingsCount": 20,
   "worldbookVersion": "1.4.0",
   "worldbookUrl": "data/worldbook.json",
   "worldbookCount": 117,
-  "updatedAt": "2026-12-16 23:48:47",
+  "updatedAt": "2026-12-17 12:20:02",
   "changelog": [
+    "v1.4.2 剧场模式 Galgame 全面升级（零新图增强）：同图柔焦氛围底+时段色温光晕、NSFW全屏 Event CG 铺满模式、5+1标准目录智能姿势切镜与专属CG解锁闪条、情绪微动效/地点转场横幅、Web Audio零外链轻音效、滚轮回看/右键纯图/Ctrl快进手感与回看圆徽升级",
     "v1.4.1 前端热更：全面支持云端开场白 C01~C20 的本地/云端宽屏插图横幅、传送台卡片缩略图、顶部云端页码显示，并顺手修复剧场模式开场白背景图加载",
     "v1.4.2 云端大扩容：云端高张力单人开场白已扩容至 20 篇（C01~C20）",
     "v1.4.0 云端全量热更系统上线"
