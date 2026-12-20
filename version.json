@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "appVersion": "1.4.11",
-  "appUrl": "dist/app.v1.4.11.js?v=8c8cede3",
-  "appSha256": "8c8cede3560eb52e696bc43f5731a775a985aa28a0dba07079ebd1987bc3220e",
-  "appSize": 594861,
+  "appVersion": "1.4.12",
+  "appUrl": "dist/app.v1.4.12.js?v=915f6b7c",
+  "appSha256": "915f6b7c408e7149f7d75f0da564cb4ed89b21479a4abf8caf32f40d3acc2903",
+  "appSize": 597855,
   "greetingsVersion": "1.4.2",
   "greetingsUrl": "data/greetings.json",
   "greetingsCount": 20,
   "worldbookVersion": "1.4.2",
   "worldbookUrl": "data/worldbook.json?v=9186a5ca",
   "worldbookCount": 117,
-  "updatedAt": "2026-12-20T16:06:00+08:00",
-  "changelog": "v1.4.11：手机端剧场模式原生 Galgame 级体验适配（桌面端零改动）——全屏 CG 控制条默认折叠为左上角单行 30px 迷你药丸彻底不挡脸、选完自动收起；顶栏压为极简单行且 ✕ 退出键常驻右侧；底栏高频键单行不折行+⋯向上弹出轻量控制条+对话框微透压薄；全屏 CG 保头构图"
+  "updatedAt": "2026-12-20T16:38:00+08:00",
+  "changelog": "v1.4.12：彻底修复跨存档/开新档时角色信赖数值串号继承问题（新增 chatId 强绑定门闸、新档 0/1 楼禁止继承旧档缓存、lastFloor > 当前总楼数硬拦截、parseAllMessages 入口自动检测切档，并挂载 ST 原生 CHAT_CHANGED 双保险监听；同存档内 365 楼防丢保护依然 100% 保留）"
 }
