@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "appVersion": "1.4.8",
-  "appUrl": "dist/app.v1.4.8.js?v=3277639c",
-  "appSha256": "3277639cccd6275f6b7bb6d9854eae663dc81cc619300048ef61b2d8e48f2598",
-  "appSize": 580069,
+  "appVersion": "1.4.9",
+  "appUrl": "dist/app.v1.4.9.js?v=f66c715e",
+  "appSha256": "f66c715e8eb2631e0d7c989c29cb19c62a55f69d16d6fb9290aafc4166425b57",
+  "appSize": 581669,
   "greetingsVersion": "1.4.2",
   "greetingsUrl": "data/greetings.json",
   "greetingsCount": 20,
   "worldbookVersion": "1.4.1",
   "worldbookUrl": "data/worldbook.json?v=00799a61",
   "worldbookCount": 117,
-  "updatedAt": "2026-12-20T14:50:00+08:00",
-  "changelog": "v1.4.8：重构世界书热更引擎（优先走 ST 原生 loadWorldInfo/saveWorldInfo 直接落盘 + TH replaceWorldbook 兜底 + 写后强制回读核验；修复 75 条正则关键词跨 realm 误报更新；支持 UID+前缀兜底匹配防手动改名漏更；每次同步强制拉最新清单）"
+  "updatedAt": "2026-12-20T15:44:00+08:00",
+  "changelog": "v1.4.9：修复多人同场时状态栏卡片（委托监测）仅显示第一位角色进度条的问题（支持中文分号、换行、无空格斜杠与角色名边界智能拆分，所有在场角色进度条完整呈现，并同步接入宽容信赖解析器）"
 }
