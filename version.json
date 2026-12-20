@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "appVersion": "1.4.6",
-  "appUrl": "dist/app.v1.4.6.js?v=163d5107",
-  "appSha256": "163d510784863cd65ef62eb6f0d4fe7247c3c71750311257dced5095b4382fef",
-  "appSize": 571756,
+  "appVersion": "1.4.7",
+  "appUrl": "dist/app.v1.4.7.js?v=b4411a7a",
+  "appSha256": "b4411a7a28ca00e3a50030f9e29b601995897582bcbc01d6d6dabe10fcf8d697",
+  "appSize": 571796,
   "greetingsVersion": "1.4.2",
   "greetingsUrl": "data/greetings.json",
   "greetingsCount": 20,
-  "worldbookVersion": "1.4.0",
-  "worldbookUrl": "data/worldbook.json",
+  "worldbookVersion": "1.4.1",
+  "worldbookUrl": "data/worldbook.json?v=00799a61",
   "worldbookCount": 117,
-  "updatedAt": "2026-12-20T13:33:00+08:00",
-  "changelog": "v1.4.6：修复导演控制台/主角模式A/B/C与双层数值记忆未送达模型的问题（升级为优先走 SillyTavern 原生 setExtensionPrompt 通道 + TH降级兜底；切换模式立即同步注入不等异步世界书；GENERATION_STARTED 同步补注；localStorage 快照同步持久化 director 配置）"
+  "updatedAt": "2026-12-20T14:33:00+08:00",
+  "changelog": "v1.4.7 + 世界书 v1.4.1：移除导演控制台指令与 3 条世界书中作为反例书写的 <options> 字面量，避免被第三方预设的 <options> 拦截脚本连坐吞掉控制台与行动选项（保留专属 <zzz_options> 标签完全兼容）"
 }
