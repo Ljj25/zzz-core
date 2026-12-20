@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "appVersion": "1.4.5",
-  "appUrl": "dist/app.v1.4.5.js?v=285588ce",
-  "appSha256": "285588ce43e51d859f2a42e326a8a9c3d56af4751a6931b51cc16c70555ffb70",
-  "appSize": 568012,
+  "appVersion": "1.4.6",
+  "appUrl": "dist/app.v1.4.6.js?v=163d5107",
+  "appSha256": "163d510784863cd65ef62eb6f0d4fe7247c3c71750311257dced5095b4382fef",
+  "appSize": 571756,
   "greetingsVersion": "1.4.2",
   "greetingsUrl": "data/greetings.json",
   "greetingsCount": 20,
   "worldbookVersion": "1.4.0",
   "worldbookUrl": "data/worldbook.json",
   "worldbookCount": 117,
-  "updatedAt": "2026-12-20T12:51:00+08:00",
-  "changelog": "v1.4.5：四重修复楼层角色数值丢失/信赖归零问题（宽容解析信赖Lv.X/信赖值/永久信赖等变体、刷新/切聊天完整恢复并隔离state.agents+localStorage快照、防模型单楼抽风将非零信赖归零、按楼层id合并ctx.chat与TH历史防隐藏楼丢档）"
+  "updatedAt": "2026-12-20T13:33:00+08:00",
+  "changelog": "v1.4.6：修复导演控制台/主角模式A/B/C与双层数值记忆未送达模型的问题（升级为优先走 SillyTavern 原生 setExtensionPrompt 通道 + TH降级兜底；切换模式立即同步注入不等异步世界书；GENERATION_STARTED 同步补注；localStorage 快照同步持久化 director 配置）"
 }
