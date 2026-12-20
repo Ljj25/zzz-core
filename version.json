@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "appVersion": "1.4.7",
-  "appUrl": "dist/app.v1.4.7.js?v=b4411a7a",
-  "appSha256": "b4411a7a28ca00e3a50030f9e29b601995897582bcbc01d6d6dabe10fcf8d697",
-  "appSize": 571796,
+  "appVersion": "1.4.8",
+  "appUrl": "dist/app.v1.4.8.js?v=3277639c",
+  "appSha256": "3277639cccd6275f6b7bb6d9854eae663dc81cc619300048ef61b2d8e48f2598",
+  "appSize": 580069,
   "greetingsVersion": "1.4.2",
   "greetingsUrl": "data/greetings.json",
   "greetingsCount": 20,
   "worldbookVersion": "1.4.1",
   "worldbookUrl": "data/worldbook.json?v=00799a61",
   "worldbookCount": 117,
-  "updatedAt": "2026-12-20T14:33:00+08:00",
-  "changelog": "v1.4.7 + 世界书 v1.4.1：移除导演控制台指令与 3 条世界书中作为反例书写的 <options> 字面量，避免被第三方预设的 <options> 拦截脚本连坐吞掉控制台与行动选项（保留专属 <zzz_options> 标签完全兼容）"
+  "updatedAt": "2026-12-20T14:50:00+08:00",
+  "changelog": "v1.4.8：重构世界书热更引擎（优先走 ST 原生 loadWorldInfo/saveWorldInfo 直接落盘 + TH replaceWorldbook 兜底 + 写后强制回读核验；修复 75 条正则关键词跨 realm 误报更新；支持 UID+前缀兜底匹配防手动改名漏更；每次同步强制拉最新清单）"
 }
