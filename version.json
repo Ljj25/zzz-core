@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "appVersion": "1.4.4",
-  "appUrl": "dist/app.v1.4.5.js?v=5d64312b",
-  "appSha256": "5d64312b9eb59613251b20939e3da5b8646f00a3bd51f6aee542ec016c5ef211",
+  "appVersion": "1.4.5",
+  "appUrl": "dist/app.v1.4.5.js?v=285588ce",
+  "appSha256": "285588ce43e51d859f2a42e326a8a9c3d56af4751a6931b51cc16c70555ffb70",
   "appSize": 568012,
   "greetingsVersion": "1.4.2",
   "greetingsUrl": "data/greetings.json",
@@ -10,7 +10,6 @@
   "worldbookVersion": "1.4.0",
   "worldbookUrl": "data/worldbook.json",
   "worldbookCount": 117,
-  "updatedAt": "2026-12-20T02:11:00+08:00",
-  "changelog": "v1.4.5：四重修复楼层角色数值丢失/信赖归零问题（宽容解析信赖Lv.X/信赖值/永久信赖等变体、刷新/切聊天完整恢复并隔离state.agents+localStorage快照、防模型单楼抽风将非零信赖归零、按楼层id合并ctx.chat与TH历史防隐藏楼丢档）",
-  "app": "1.4.5"
+  "updatedAt": "2026-12-20T12:51:00+08:00",
+  "changelog": "v1.4.5：四重修复楼层角色数值丢失/信赖归零问题（宽容解析信赖Lv.X/信赖值/永久信赖等变体、刷新/切聊天完整恢复并隔离state.agents+localStorage快照、防模型单楼抽风将非零信赖归零、按楼层id合并ctx.chat与TH历史防隐藏楼丢档）"
 }

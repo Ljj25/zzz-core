@@ -4838,7 +4838,7 @@ function zzzParseGreetingCatalog(rawMes){
 
 
 // ======================== [v1.4 CLOUD HOT-UPDATE ENGINE] ========================
-const ZZZ_HOT_APP_VERSION = '1.4.4';
+const ZZZ_HOT_APP_VERSION = '1.4.5';
 const ZZZ_HOT_DEFAULT_BASE = 'https://zzz-core.pages.dev';
 const ZZZ_HOT_CFG_KEY = 'zzz_hotupdate_cfg_v1';
 const ZZZ_HOT_IDB_NAME = 'zzz_hotupdate_v1';
