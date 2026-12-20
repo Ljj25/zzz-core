@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "appVersion": "1.4.10",
-  "appUrl": "dist/app.v1.4.10.js?v=f76aeca3",
-  "appSha256": "f76aeca3ad24be5f10dc435823ef3301d0c008072014c4b0fb5f52fb3ac42d0a",
-  "appSize": 585858,
+  "appVersion": "1.4.11",
+  "appUrl": "dist/app.v1.4.11.js?v=8c8cede3",
+  "appSha256": "8c8cede3560eb52e696bc43f5731a775a985aa28a0dba07079ebd1987bc3220e",
+  "appSize": 594861,
   "greetingsVersion": "1.4.2",
   "greetingsUrl": "data/greetings.json",
   "greetingsCount": 20,
   "worldbookVersion": "1.4.2",
   "worldbookUrl": "data/worldbook.json?v=9186a5ca",
   "worldbookCount": 117,
-  "updatedAt": "2026-12-20T15:54:00+08:00",
-  "changelog": "v1.4.10 + 世界书 v1.4.2：新增信赖度 100 满值独占等级「Lv.MAX 彻底沦陷」（与 80~99 Lv.4 刻印正式区分），搭配克制精致的魅魔小恶魔尾爱心 SVG 与丝绒暗魅紫粉渐变视觉（状态栏/绳网大厅/剧场名牌/筛选标签），并同步接入满值专属剧情特权与敲敲私信引导"
+  "updatedAt": "2026-12-20T16:06:00+08:00",
+  "changelog": "v1.4.11：手机端剧场模式原生 Galgame 级体验适配（桌面端零改动）——全屏 CG 控制条默认折叠为左上角单行 30px 迷你药丸彻底不挡脸、选完自动收起；顶栏压为极简单行且 ✕ 退出键常驻右侧；底栏高频键单行不折行+⋯向上弹出轻量控制条+对话框微透压薄；全屏 CG 保头构图"
 }
