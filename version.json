@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "appVersion": "1.4.9",
-  "appUrl": "dist/app.v1.4.9.js?v=f66c715e",
-  "appSha256": "f66c715e8eb2631e0d7c989c29cb19c62a55f69d16d6fb9290aafc4166425b57",
-  "appSize": 581669,
+  "appVersion": "1.4.10",
+  "appUrl": "dist/app.v1.4.10.js?v=f76aeca3",
+  "appSha256": "f76aeca3ad24be5f10dc435823ef3301d0c008072014c4b0fb5f52fb3ac42d0a",
+  "appSize": 585858,
   "greetingsVersion": "1.4.2",
   "greetingsUrl": "data/greetings.json",
   "greetingsCount": 20,
-  "worldbookVersion": "1.4.1",
-  "worldbookUrl": "data/worldbook.json?v=00799a61",
+  "worldbookVersion": "1.4.2",
+  "worldbookUrl": "data/worldbook.json?v=9186a5ca",
   "worldbookCount": 117,
-  "updatedAt": "2026-12-20T15:44:00+08:00",
-  "changelog": "v1.4.9：修复多人同场时状态栏卡片（委托监测）仅显示第一位角色进度条的问题（支持中文分号、换行、无空格斜杠与角色名边界智能拆分，所有在场角色进度条完整呈现，并同步接入宽容信赖解析器）"
+  "updatedAt": "2026-12-20T15:54:00+08:00",
+  "changelog": "v1.4.10 + 世界书 v1.4.2：新增信赖度 100 满值独占等级「Lv.MAX 彻底沦陷」（与 80~99 Lv.4 刻印正式区分），搭配克制精致的魅魔小恶魔尾爱心 SVG 与丝绒暗魅紫粉渐变视觉（状态栏/绳网大厅/剧场名牌/筛选标签），并同步接入满值专属剧情特权与敲敲私信引导"
 }
