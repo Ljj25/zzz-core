@@ -47,6 +47,7 @@
     <div class="card"><div class="k">前端主程序版本</div><div class="v" id="v-app">-</div><div class="sub" id="v-sha">SHA-256: -</div></div>
     <div class="card"><div class="k">云端扩展开场白</div><div class="v pink" id="v-greet">-</div><div class="sub" id="v-gver">版本: -</div></div>
     <div class="card"><div class="k">官方世界书基线</div><div class="v cyan" id="v-wb">-</div><div class="sub" id="v-wver">版本: -</div></div>
+    <div class="card"><div class="k">卡内角色正则</div><div class="v" style="color:#c084fc;" id="v-reg">-</div><div class="sub" id="v-rver">版本: -</div></div>
   </div>
 
   <div class="sec">
@@ -77,10 +78,14 @@ fetch('./version.json?t=' + Date.now()).then(r => {
   document.getElementById('v-gver').textContent = '版本: v' + (v.greetingsVersion || '-');
   document.getElementById('v-wb').textContent = (v.worldbookCount || 0) + ' 条';
   document.getElementById('v-wver').textContent = '版本: v' + (v.worldbookVersion || '-');
+  document.getElementById('v-reg').textContent = (v.regexCount || 0) + ' 条';
+  document.getElementById('v-rver').textContent = '版本: v' + (v.regexVersion || '-');
   const cl = document.getElementById('changelog');
-  cl.innerHTML = (v.changelog || []).map(x => '<li>' + x.replace(/</g,'&lt;') + '</li>').join('') || '<li>暂无日志</li>';
+  const clArr = Array.isArray(v.changelog) ? v.changelog : (v.changelog ? [String(v.changelog)] : []);
+  cl.innerHTML = clArr.map(x => '<li>' + x.replace(/</g,'&lt;') + '</li>').join('') || '<li>暂无日志</li>';
   try {
-    const gr = await fetch('./' + v.greetingsUrl + '?t=' + Date.now()).then(r => r.json());
+    const gSep = String(v.greetingsUrl || '').includes('?') ? '&' : '?';
+    const gr = await fetch('./' + v.greetingsUrl + gSep + 't=' + Date.now()).then(r => r.json());
     const items = gr.items || [];
     document.getElementById('glist').innerHTML = items.map(it =>
       '<div class="gitem"><div class="gtitle">' + it.badge + ' · ' + it.title + '</div>' +

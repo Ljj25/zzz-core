@@ -1,18 +1,24 @@
 {
   "schema": 1,
-  "appVersion": "1.4.13",
-  "appUrl": "dist/app.v1.4.13.js?v=e2da6a4d",
-  "appSha256": "e2da6a4d974499cf4b988056d24ef9a94a75b7fe9df4792a786c1480bd9bf8e7",
-  "appSize": 626894,
-  "greetingsVersion": "1.4.2",
-  "greetingsUrl": "data/greetings.json",
+  "appVersion": "1.4.0",
+  "appUrl": "dist/app.v1.4.0.js?v=683a6a54",
+  "appSha256": "683a6a54ea150f33c72d8a21afc01c56f8f0d14bb6f4eb82783969d42071fe3f",
+  "appSize": 626923,
+  "greetingsVersion": "1.4.0",
+  "greetingsUrl": "data/greetings.json?v=08d4be38",
   "greetingsCount": 20,
-  "worldbookVersion": "1.4.3",
-  "worldbookUrl": "data/worldbook.json?v=30832e84",
+  "worldbookVersion": "1.4.0",
+  "worldbookUrl": "data/worldbook.json?v=c7c1cbdd",
   "worldbookCount": 117,
-  "updatedAt": "2026-12-22T00:29:48+08:00",
-  "changelog": "v1.4.13：新增「卡内角色正则」云端热更与快捷管理（支持 ST 原生 writeExtensionField + 酒馆助手双通道安全增量同步与回读校验，仅管理本卡官方正则并完整保留个人开关与自建正则，支持折叠面板一键启停、单条恢复云端默认及一键重载当前聊天生效）",
   "regexVersion": "1.4.0",
-  "regexUrl": "data/regex.json?v=56d7f1f1",
-  "regexCount": 7
+  "regexUrl": "data/regex.json?v=cd67cd57",
+  "regexCount": 7,
+  "updatedAt": "2026-12-22T00:35:46+08:00",
+  "changelog": [
+    "v1.4.0 正式版发布：前端引擎、云端高张力开场白(20篇)、官方世界书(117条)、卡内角色正则(7条)全链路云端热更统一上线",
+    "Galgame 剧场全面升级：柔焦氛围底、时段光晕、情绪动效、智能姿势切镜、全屏 Event CG 与手机端紧凑布局适配",
+    "信赖体系新增满值 100 专属档位「Lv.MAX 彻底沦陷」与魅魔风视觉标识，并强化跨存档隔离与超长对话数值防丢保护",
+    "控制台支持 ST 原生 setExtensionPrompt 稳定注入，世界书与角色正则均支持双通道安全增量同步（保留个人开关与自建条目）",
+    "全员 13 张重置图包结构就绪，补齐爱丽丝腰间情绪变色显示屏细节，修复 <zzz_options> 正则误吞围栏问题"
+  ]
 }
