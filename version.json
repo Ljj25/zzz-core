@@ -1,15 +1,18 @@
 {
   "schema": 1,
-  "appVersion": "1.4.12",
-  "appUrl": "dist/app.v1.4.12.js?v=915f6b7c",
-  "appSha256": "915f6b7c408e7149f7d75f0da564cb4ed89b21479a4abf8caf32f40d3acc2903",
-  "appSize": 597855,
+  "appVersion": "1.4.13",
+  "appUrl": "dist/app.v1.4.13.js?v=e2da6a4d",
+  "appSha256": "e2da6a4d974499cf4b988056d24ef9a94a75b7fe9df4792a786c1480bd9bf8e7",
+  "appSize": 626894,
   "greetingsVersion": "1.4.2",
   "greetingsUrl": "data/greetings.json",
   "greetingsCount": 20,
   "worldbookVersion": "1.4.2",
   "worldbookUrl": "data/worldbook.json?v=9186a5ca",
   "worldbookCount": 117,
-  "updatedAt": "2026-12-20T16:38:00+08:00",
-  "changelog": "v1.4.12：彻底修复跨存档/开新档时角色信赖数值串号继承问题（新增 chatId 强绑定门闸、新档 0/1 楼禁止继承旧档缓存、lastFloor > 当前总楼数硬拦截、parseAllMessages 入口自动检测切档，并挂载 ST 原生 CHAT_CHANGED 双保险监听；同存档内 365 楼防丢保护依然 100% 保留）"
+  "updatedAt": "2026-12-21T20:29:40+08:00",
+  "changelog": "v1.4.13：新增「卡内角色正则」云端热更与快捷管理（支持 ST 原生 writeExtensionField + 酒馆助手双通道安全增量同步与回读校验，仅管理本卡官方正则并完整保留个人开关与自建正则，支持折叠面板一键启停、单条恢复云端默认及一键重载当前聊天生效）",
+  "regexVersion": "1.4.0",
+  "regexUrl": "data/regex.json?v=56d7f1f1",
+  "regexCount": 7
 }

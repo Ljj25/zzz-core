@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "version": "1.4.0",
+  "updatedAt": "2026-12-21T20:27:23+08:00",
+  "count": 7,
+  "deprecatedIds": [],
+  "items": [
+    {
+      "id": "zzz-regex-trim-old-status-00",
+      "scriptName": "绝区零_自动折叠历史楼层状态栏省Token",
+      "findRegex": "/(?:```[a-z]*[ \\t]*\\r?\\n\\s*(?:<zzz_status>\\s*)?\\[Location\\|[\\s\\S]*?\\[InterKnot\\|(?:(?!<\\/zzz_(?:status|options)>|<\\/(?:status|options)>|<zzz_options|<options|```)[\\s\\S])*?\\](?:\\s*(?:<\\/zzz_(?:status|options)>|<\\/(?:status|options)>))?\\s*```(?![a-zA-Z0-9])|<zzz_status>(?:(?!<zzz_status\\b|<\\/think>|<\\/thinking>)[\\s\\S])*?<\\/zzz_status>|(?:<zzz_status>\\s*)?\\[Location\\|[\\s\\S]*?\\[InterKnot\\|(?:(?!<\\/zzz_(?:status|options)>|<\\/(?:status|options)>|<zzz_options|<options|```)[\\s\\S])*?\\](?:\\s*(?:<\\/zzz_(?:status|options)>|<\\/(?:status|options)>))?)/gi",
+      "replaceString": "",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": false,
+      "promptOnly": true,
+      "runOnEdit": false,
+      "substituteRegex": 0,
+      "minDepth": 2,
+      "maxDepth": null
+    },
+    {
+      "id": "zzz-regex-clean-dup-01",
+      "scriptName": "绝区零UI_清理重复状态栏",
+      "findRegex": "/<zzz_status>(?:(?!<zzz_status\\b|<\\/think>|<\\/thinking>)[\\s\\S])*?<\\/zzz_status>(\\s*(?:<\\/[a-zA-Z0-9_]+>\\s*)?)(?=<zzz_status>(?:(?!<zzz_status\\b|<\\/think>|<\\/thinking>)[\\s\\S])*?<\\/zzz_status>)/gi",
+      "replaceString": "$1",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": true,
+      "promptOnly": false,
+      "runOnEdit": true,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": null
+    },
+    {
+      "id": "zzz-regex-fix-status-tag-01b",
+      "scriptName": "绝区零UI_容错补全缺失状态栏标签(防裸奔)",
+      "findRegex": "/(?:```[a-z]*[ \\t]*\\r?\\n\\s*(?:<zzz_status>\\s*)?(\\[Location\\|[\\s\\S]*?\\[InterKnot\\|(?:(?!<\\/zzz_(?:status|options)>|<\\/(?:status|options)>|<zzz_options|<options|```)[\\s\\S])*?\\])(?:\\s*(?:<\\/zzz_(?:status|options)>|<\\/(?:status|options)>))?\\s*```(?![a-zA-Z0-9])|(?:<zzz_status>\\s*)?(\\[Location\\|[\\s\\S]*?\\[InterKnot\\|(?:(?!<\\/zzz_(?:status|options)>|<\\/(?:status|options)>|<zzz_options|<options|```)[\\s\\S])*?\\])(?=\\s*(?:<\\/zzz_(?:status|options)>|<\\/(?:status|options)>|<zzz_options|<options|```|$))(?:\\s*(?:<\\/zzz_(?:status|options)>|<\\/(?:status|options)>))?)/gi",
+      "replaceString": "<zzz_status>\n$1$2\n</zzz_status>",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": true,
+      "promptOnly": false,
+      "runOnEdit": true,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": null
+    },
+    {
+      "id": "zzz-regex-render-ui-02",
+      "scriptName": "绝区零UI_HDD与绳网CRT状态栏(v1.3防冲突Shadow直渲)",
+      "findRegex": "/<zzz_status>(?:(?!<zzz_status\\b|<\\/think>|<\\/thinking>)[\\s\\S])*?<\\/zzz_status>/gi",
+      "replaceString": "\n\n<div class=\"zzz-hud-anchor\"></div>\n\n",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": true,
+      "promptOnly": false,
+      "runOnEdit": true,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": null
+    },
+    {
+      "id": "zzz-regex-options-ui-03",
+      "scriptName": "绝区零UI_行动选项CRT卡片(v1.3防冲突Shadow直渲)",
+      "findRegex": "/(?<!`)<zzz_options(?:\\s[^<>]*)?>(?:(?!<zzz_options\\b|<zzz_status\\b|<\\/think>|<\\/thinking>)[\\s\\S])*?<\\/zzz_options\\s*>/gi",
+      "replaceString": "\n\n<div class=\"zzz-opt-anchor\"></div>\n\n",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": true,
+      "promptOnly": false,
+      "runOnEdit": true,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": 1
+    },
+    {
+      "id": "zzz-regex-options-trim-04",
+      "scriptName": "绝区零_自动移除历史行动选项省Token",
+      "findRegex": "/(?<!`)<zzz_options(?:\\s[^<>]*)?>(?:(?!<zzz_options\\b|<zzz_status\\b|<\\/think>|<\\/thinking>)[\\s\\S])*?<\\/zzz_options\\s*>/gi",
+      "replaceString": "",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": false,
+      "promptOnly": true,
+      "runOnEdit": false,
+      "substituteRegex": 0,
+      "minDepth": 2,
+      "maxDepth": null
+    },
+    {
+      "id": "531372a7-e617-4d17-8322-df50bb951a67",
+      "scriptName": "绝区零UI_隐藏历史楼层旧行动选项(仅界面)",
+      "findRegex": "/(?<!`)<zzz_options(?:\\s[^<>]*)?>(?:(?!<zzz_options\\b|<zzz_status\\b|<\\/think>|<\\/thinking>)[\\s\\S])*?<\\/zzz_options\\s*>/gi",
+      "replaceString": "",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": true,
+      "promptOnly": false,
+      "runOnEdit": true,
+      "substituteRegex": 0,
+      "minDepth": 2,
+      "maxDepth": null
+    }
+  ]
+}
