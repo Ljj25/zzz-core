@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "appVersion": "1.4.0",
-  "appUrl": "dist/app.v1.4.0.js?v=fa52d73e",
-  "appSha256": "fa52d73ea7376e1ed511d8295923c99997b3be4b459b5cddc905170763ce1537",
-  "appSize": 627811,
+  "appUrl": "dist/app.v1.4.0.js?v=4e2db606",
+  "appSha256": "4e2db6061953207649a058073210d040599cd790214c7733216af67358efaba1",
+  "appSize": 631262,
   "greetingsVersion": "1.4.0",
   "greetingsUrl": "data/greetings.json?v=b12ab586",
   "greetingsCount": 20,
@@ -13,6 +13,6 @@
   "regexVersion": "1.4.0",
   "regexUrl": "data/regex.json?v=cd67cd57",
   "regexCount": 7,
-  "updatedAt": "2026-12-22T20:26:13+08:00",
-  "changelog": "v1.4.0 正式版：完成全部 66 位角色（54 位主力代理人 + 10 位核心 NPC + 铃双形态 + Fairy）实机外观/配饰/细节考据与全仓世界书、开场白、前端同步校对。"
+  "updatedAt": "2026-12-23T01:54:12+08:00",
+  "changelog": "v1.4.0 正式版：完成全部 66 位角色实机校对同步，并修复连续试选多个开场白后旧开场白好感度残留未清空的问题。"
 }

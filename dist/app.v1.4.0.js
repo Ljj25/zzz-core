@@ -563,16 +563,42 @@ function getCurrentChatLength(){
   return -1;
 }
 
-function saveLocalAgentsSnapshot(agentsObj, updatedAt, dirObj, chatIdOverride){
+function computeOpeningSig(rawText){
+  const s = String(rawText || '').trim();
+  if(!s) return '';
+  let h = 2166136261;
+  for(let i = 0; i < s.length; i++){
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return s.length + ':' + (h >>> 0).toString(16);
+}
+
+function getCurrentOpeningSig(){
+  try{
+    const ctx = P.SillyTavern && typeof P.SillyTavern.getContext === 'function' ? P.SillyTavern.getContext() : null;
+    if(ctx && Array.isArray(ctx.chat) && ctx.chat[0] && typeof ctx.chat[0].mes === 'string'){
+      return computeOpeningSig(ctx.chat[0].mes);
+    }
+  }catch(e){}
+  return '';
+}
+
+function saveLocalAgentsSnapshot(agentsObj, updatedAt, dirObj, chatIdOverride, openingSigOverride){
   try{
     const cid = chatIdOverride || getCurrentChatId();
     if(!cid || !P.localStorage) return;
     const sk = ZZZ_CHAT_SNAP_PREFIX + cid;
     const hasAg = !!(agentsObj && Object.keys(agentsObj).length);
     const hasDir = !!(dirObj && typeof dirObj === 'object');
-    if(!hasAg && !hasDir) return;
+    const curOpeningSig = openingSigOverride !== undefined ? String(openingSigOverride || '') : getCurrentOpeningSig();
+    if(!hasAg && !hasDir){
+      try{ P.localStorage.removeItem(sk); }catch(e){}
+      return;
+    }
     P.localStorage.setItem(sk, JSON.stringify({
       chatId: cid,
+      openingSig: curOpeningSig,
       agents: hasAg ? agentsObj : {},
       director: hasDir ? dirObj : null,
       updatedAt: updatedAt || Date.now()
@@ -598,6 +624,7 @@ function loadSavedChatState(){
   kkHistory = defaultKkHistory();
   const curChatId = getCurrentChatId();
   const curChatLen = getCurrentChatLength();
+  const curOpeningSig = getCurrentOpeningSig();
   const isFreshNewChat = (curChatLen >= 0 && curChatLen <= 1);
   let restoredAgents = {};
   let restoredPosts = [];
@@ -611,6 +638,7 @@ function loadSavedChatState(){
       const sv = v && v.zzz_interknot_state;
       // Strict chat isolation: reject variables carrying a different chatId
       const chatIdOk = !(sv && sv.chatId && curChatId && String(sv.chatId) !== curChatId);
+      const openingChanged = !!(sv && sv.openingSig && curOpeningSig && String(sv.openingSig) !== curOpeningSig);
       if(sv && typeof sv === 'object' && chatIdOk){
         if(sv.director){
           director = Object.assign(defaultDirector(), sv.director);
@@ -625,6 +653,7 @@ function loadSavedChatState(){
             const ag = sv.agents[nm];
             if(!ag || typeof ag !== 'object') return;
             if(curChatLen > 0 && (ag.lastFloor || 0) > curChatLen + 1) return;
+            if(openingChanged && (ag.lastFloor || 0) <= 1) return;
             restoredAgents[nm] = Object.assign({}, ag);
           });
           hasVarAgents = Object.keys(restoredAgents).length > 0;
@@ -643,12 +672,14 @@ function loadSavedChatState(){
         if(raw){
           const snap = JSON.parse(raw);
           const snapOk = !(snap && snap.chatId && curChatId && String(snap.chatId) !== curChatId);
+          const snapOpeningChanged = !!(snap && snap.openingSig && curOpeningSig && String(snap.openingSig) !== curOpeningSig);
           if(snapOk){
             if(!isFreshNewChat && !hasVarAgents && snap && snap.agents && typeof snap.agents === 'object'){
               Object.keys(snap.agents).forEach(nm => {
                 const ag = snap.agents[nm];
                 if(!ag || typeof ag !== 'object') return;
                 if(curChatLen > 0 && (ag.lastFloor || 0) > curChatLen + 1) return;
+                if(snapOpeningChanged && (ag.lastFloor || 0) <= 1) return;
                 restoredAgents[nm] = Object.assign({}, ag);
               });
               if(snap.updatedAt) restoredUpdatedAt = snap.updatedAt;
@@ -666,6 +697,7 @@ function loadSavedChatState(){
   });
   state = {
     chatId: curChatId,
+    openingSig: curOpeningSig,
     posts: restoredPosts,
     vhs: restoredVhs,
     agents: restoredAgents,
@@ -928,11 +960,18 @@ function extractStatusFields(statusBody){
 
 function getAllChatTexts(){
   const byId = new Map();
+  const lockedIds = new Set();
   const hasStatus = t => /<zzz_status>|\[Location\||\[HDD_Monitor\|/i.test(t);
-  const put = (id, text) => {
+  const put = (id, text, isAuthoritative) => {
     const k = Number(id);
     if(!Number.isFinite(k) || k < 0) return;
     const t = String(text || '');
+    if(isAuthoritative && t.trim()){
+      byId.set(k, t);
+      lockedIds.add(k);
+      return;
+    }
+    if(lockedIds.has(k)) return;
     const old = byId.get(k);
     if(old == null){ byId.set(k, t); return; }
     const oldHas = hasStatus(old);
@@ -948,9 +987,10 @@ function getAllChatTexts(){
       ctxLen = ctx.chat.length;
       // Include hidden floors (is_system=true in ST) if they contain status blocks so summary/hide plugins never wipe Bond history!
       ctx.chat.forEach((m, i) => {
-        if(!m || !m.mes){ put(i, ''); return; }
-        if(m.is_system && !hasStatus(m.mes)){ put(i, ''); return; }
-        put(i, m.mes);
+        if(!m || !m.mes){ put(i, '', false); return; }
+        if(m.is_system && !hasStatus(m.mes)){ put(i, '', false); return; }
+        // Treat live non-hidden floor #0 from ctx.chat as authoritative so stale TH swipe caches never overwrite a switched greeting!
+        put(i, m.mes, i === 0 && !m.is_system);
       });
     }
   }catch(e){}
@@ -970,7 +1010,7 @@ function getAllChatTexts(){
         if(Array.isArray(msgs) && msgs.length){
           msgs.forEach((m, i) => {
             const mid = (m && m.message_id != null) ? m.message_id : i;
-            put(mid, (m && m.message) || '');
+            put(mid, (m && m.message) || '', false);
           });
         }
       }
@@ -1202,14 +1242,20 @@ function parseAllMessages(){
 
   // Clean internal flag & preserve persisted non-zero Bond within the same chat (prevents accidental 0-reset if a single floor omits Bond or old floors were trimmed)
   Object.values(agents).forEach(a => { delete a._inBreak; });
+  const floor0Text = (msgs[0] && msgs[0].id === 0) ? String(msgs[0].text || '') : '';
+  const curOpeningSig = computeOpeningSig(floor0Text);
+  const floor0Intact = !!floor0Text.trim();
   const prevAgents = (state && state.agents && typeof state.agents === 'object') ? state.agents : null;
   const sameChatAsPrev = !!(curChatId && state && state.chatId && state.chatId === curChatId);
+  const openingChanged = !!(curOpeningSig && state && state.openingSig && state.openingSig !== curOpeningSig);
   if(prevAgents && msgs.length > 1 && sameChatAsPrev){
     Object.keys(prevAgents).forEach(name => {
       const prev = prevAgents[name];
       if(!prev || (!prev.hasBond && !(prev.bond > 0) && !(prev.maxBond > 0) && !(prev.maxDaze > 0) && !(prev.count > 0))) return;
       // Floor sanity guard: reject any stale agent whose lastFloor exceeds current chat length
       if((prev.lastFloor || 0) > msgs.length + 1) return;
+      // Opening-switch guard: never carry over ghost agents that only ever appeared on a previously previewed floor #0
+      if((prev.lastFloor || 0) <= 1 && !agents[name] && (floor0Intact || openingChanged)) return;
       if(!agents[name]){
         agents[name] = Object.assign({}, prev);
       }else{
@@ -1241,7 +1287,7 @@ function parseAllMessages(){
       trimmedKk[k] = kkHistory[k].slice(-24);
     }
   });
-  state = { chatId: curChatId, posts: latestPosts, vhs: latestVhs, agents, director, kkHistory: trimmedKk, updatedAt: Date.now() };
+  state = { chatId: curChatId, openingSig: curOpeningSig, posts: latestPosts, vhs: latestVhs, agents, director, kkHistory: trimmedKk, updatedAt: Date.now() };
   persistAndInject();
   syncDirectorPrompt();
   renderAll();
@@ -1249,15 +1295,19 @@ function parseAllMessages(){
 
 function persistAndInject(){
   try{
-    const savePayload = { zzz_interknot_state: state };
-    if(typeof TH.insertOrAssignVariables === 'function'){
-      TH.insertOrAssignVariables(savePayload, { type: 'chat' });
-    }else if(typeof TH.replaceVariables === 'function'){
+    // Atomically overwrite zzz_interknot_state via replaceVariables so deleted/switched-out greeting agents are never deep-merged back
+    if(typeof TH.replaceVariables === 'function'){
       const cur = (typeof TH.getVariables === 'function' ? TH.getVariables({ type: 'chat' }) : {}) || {};
-      cur.zzz_interknot_state = state;
-      TH.replaceVariables(cur, { type: 'chat' });
+      const next = (cur && typeof cur === 'object') ? Object.assign({}, cur) : {};
+      next.zzz_interknot_state = state;
+      TH.replaceVariables(next, { type: 'chat' });
+    }else if(typeof TH.insertOrAssignVariables === 'function'){
+      try{
+        if(typeof TH.deleteVariable === 'function') TH.deleteVariable('zzz_interknot_state', { type: 'chat' });
+      }catch(e){}
+      TH.insertOrAssignVariables({ zzz_interknot_state: state }, { type: 'chat' });
     }
-    saveLocalAgentsSnapshot(state.agents, state.updatedAt, state.director || director, state.chatId || getCurrentChatId());
+    saveLocalAgentsSnapshot(state.agents, state.updatedAt, state.director || director, state.chatId || getCurrentChatId(), state.openingSig || '');
   }catch(e){}
 
   try{
@@ -6235,6 +6285,8 @@ async function zzzSwitchToCloudGreeting(cloudItem){
   }catch(e){}
 
   showToast(`☁️ 已加载云端开场白 · ${cloudItem.title}`);
+  if(state){ state.agents = {}; state.openingSig = ''; }
+  try{ parseAllMessages(); }catch(e){}
   setTimeout(() => {
     try{ parseAllMessages(); }catch(e){}
     try{ scheduleHudSync(50); }catch(e){}
@@ -6371,6 +6423,8 @@ async function zzzSwitchToGreetingPage(pageNum, titleLabel){
 
   if(switched){
     showToast(`已传送至第 ${pageNum} 页` + (titleLabel ? ` · ${titleLabel}` : ''));
+    if(state){ state.agents = {}; state.openingSig = ''; }
+    try{ parseAllMessages(); }catch(e){}
     setTimeout(() => {
       try{ parseAllMessages(); }catch(e){}
       scheduleHudSync(60);
@@ -11298,12 +11352,28 @@ try{
   }
   try{
     const stCtx = P.SillyTavern && typeof P.SillyTavern.getContext === 'function' ? P.SillyTavern.getContext() : null;
-    if(stCtx && stCtx.eventSource && typeof stCtx.eventSource.on === 'function' && stCtx.eventTypes && stCtx.eventTypes.CHAT_CHANGED){
-      const onNativeChatChanged = () => {
-        try{ loadSavedChatState(); syncDirectorPrompt(); scheduleSync(); scheduleHudSync(50); }catch(e){}
-      };
-      stCtx.eventSource.on(stCtx.eventTypes.CHAT_CHANGED, onNativeChatChanged);
-      cleanupFns.push(() => { try{ if(typeof stCtx.eventSource.removeListener === 'function') stCtx.eventSource.removeListener(stCtx.eventTypes.CHAT_CHANGED, onNativeChatChanged); }catch(e){} });
+    if(stCtx && stCtx.eventSource && typeof stCtx.eventSource.on === 'function' && stCtx.eventTypes){
+      if(stCtx.eventTypes.CHAT_CHANGED){
+        const onNativeChatChanged = () => {
+          try{ loadSavedChatState(); syncDirectorPrompt(); scheduleSync(); scheduleHudSync(50); }catch(e){}
+        };
+        stCtx.eventSource.on(stCtx.eventTypes.CHAT_CHANGED, onNativeChatChanged);
+        cleanupFns.push(() => { try{ if(typeof stCtx.eventSource.removeListener === 'function') stCtx.eventSource.removeListener(stCtx.eventTypes.CHAT_CHANGED, onNativeChatChanged); }catch(e){} });
+      }
+      if(stCtx.eventTypes.MESSAGE_SWIPED){
+        const onNativeSwiped = (mesId) => {
+          try{
+            if((mesId == null || Number(mesId) === 0) && getCurrentChatLength() <= 1 && state){
+              state.agents = {};
+              state.openingSig = '';
+            }
+            parseAllMessages();
+            scheduleHudSync(50);
+          }catch(e){}
+        };
+        stCtx.eventSource.on(stCtx.eventTypes.MESSAGE_SWIPED, onNativeSwiped);
+        cleanupFns.push(() => { try{ if(typeof stCtx.eventSource.removeListener === 'function') stCtx.eventSource.removeListener(stCtx.eventTypes.MESSAGE_SWIPED, onNativeSwiped); }catch(e){} });
+      }
     }
   }catch(e){}
   const onBtn = TH.eventOnButton || window.eventOnButton;
