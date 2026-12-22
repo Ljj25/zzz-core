@@ -8,11 +8,11 @@
   "greetingsUrl": "data/greetings.json?v=b12ab586",
   "greetingsCount": 20,
   "worldbookVersion": "1.4.0",
-  "worldbookUrl": "data/worldbook.json?v=51c158b8",
+  "worldbookUrl": "data/worldbook.json?v=44c190da",
   "worldbookCount": 117,
   "regexVersion": "1.4.0",
   "regexUrl": "data/regex.json?v=cd67cd57",
   "regexCount": 7,
-  "updatedAt": "2026-12-22T20:07:02+08:00",
-  "changelog": "v1.4.0 正式版：完成全部 54 位主力代理人 + 10 位核心 NPC（红豆、启明星、兰、莎拉、埃珐、亚莎、伊瑟尔德、可可、蕾、丝琪）实机外观/配饰/瞳发/服装考据与全仓世界书、开场白、前端 ROSTER 同步校对。"
+  "updatedAt": "2026-12-22T20:26:13+08:00",
+  "changelog": "v1.4.0 正式版：完成全部 66 位角色（54 位主力代理人 + 10 位核心 NPC + 铃双形态 + Fairy）实机外观/配饰/细节考据与全仓世界书、开场白、前端同步校对。"
 }
