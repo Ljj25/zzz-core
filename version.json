@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "appVersion": "1.4.1",
-  "appUrl": "dist/app.v1.4.1.js?v=b35c099b",
-  "appSha256": "b35c099b885e51c392bf34779065ceb07c04593f9bdf7470d0352bec6b229f0d",
-  "appSize": 637413,
+  "appVersion": "1.4.2",
+  "appUrl": "dist/app.v1.4.2.js?v=a5963b22",
+  "appSha256": "a5963b22fac4615fe02633e93aa5caa99c3d228665618e38abcc06910994b3ed",
+  "appSize": 648516,
   "greetingsVersion": "1.4.0",
   "greetingsUrl": "data/greetings.json?v=b12ab586",
   "greetingsCount": 20,
@@ -13,6 +13,6 @@
   "regexVersion": "1.4.0",
   "regexUrl": "data/regex.json?v=cd67cd57",
   "regexCount": 7,
-  "updatedAt": "2026-12-23T18:12:00+08:00",
-  "changelog": "v1.4.1 热更补丁：①全库 117 条世界书恢复防递归保护与 use_regex，且世界书热更自动修复已有旧世界书防递归开关；②放宽对话气泡/剧场长神态括号与引号容错识别；③修复连续试选多个开场白后旧开场白好感度残留未清空。"
+  "updatedAt": "2026-12-23T18:19:24+08:00",
+  "changelog": "v1.4.2：全新「🚀 一键升级到最新版本」热更中心上线，单键自动按序升级前端、世界书、云端开场白与卡内角色正则，支持自动刷新并在新版前端启动后接力校验（分项设置折叠收纳，全程保留个人开关与自建条目）。"
 }
