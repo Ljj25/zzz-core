@@ -7356,6 +7356,7 @@ const ZZZ_VN_CSS = `
 .vn-sp-mood{
   display:inline-block;padding:5px 11px;background:#222531;color:#d8fa00;
   font-size:11px;font-weight:800;border-left:2px solid #000;
+  max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top;
 }
 .vn-nameplate.narration{
   box-shadow:4px 4px 0 #000, 0 0 0 2px #44495a;
@@ -7969,6 +7970,7 @@ const ZZZ_VN_CSS = `
   .vn-speaker-row{padding:0 6px;margin-bottom:-8px;}
   .vn-sp-name{font-size:13px;padding:2px 10px;}
   .vn-sp-fac,.vn-sp-mood{font-size:9.5px;padding:2px 6px;}
+  .vn-sp-mood{max-width:140px;}
   .vn-progress-chip{font-size:9.5px;padding:2px 7px;}
   .vn-dialog{
     position:relative;padding:13px 11px 7px;
@@ -8322,20 +8324,72 @@ function vnMatchSpeakerInText(text, candidateAgents){
   return bestName;
 }
 
-const ZZZ_DIALOGUE_LINE_RE = /^\s*[◆◇❖✦]\s*([^：:「“『\n]{1,28}?)\s*[：:]\s*([「“『])([\s\S]+?)([」”』])\s*$/;
+const ZZZ_DIALOGUE_LINE_RE = /^\s*[◆◇❖✦]\s*(?:([\s\S]{1,140}?)\s*[：:]\s*|([^\n：:「“『"]{1,140}?)\s*)([「“『"])([\s\S]+)$/;
+
+function zzzSplitHeadAndMood(rawHead){
+  const s = String(rawHead || '').replace(/^(?:\*\*|__|\*)+|(?:\*\*|__|\*)+$/g, '').replace(/\*\*/g, '').trim();
+  if(!s) return { head: '', mood: '' };
+  const closeCh = s.charAt(s.length - 1);
+  const pairMap = { '）': '（', ')': '(', '】': '【' };
+  const openCh = pairMap[closeCh];
+  if(openCh){
+    let depth = 0;
+    let openIdx = -1;
+    for(let i = s.length - 1; i >= 0; i--){
+      const ch = s.charAt(i);
+      if(ch === closeCh || (closeCh === '）' && ch === ')') || (closeCh === ')' && ch === '）')){
+        depth++;
+      }else if(ch === openCh || (openCh === '（' && ch === '(') || (openCh === '(' && ch === '（')){
+        depth--;
+        if(depth === 0){ openIdx = i; break; }
+      }
+    }
+    if(openIdx > 0){
+      const sp = s.slice(0, openIdx).replace(/\*\*/g, '').trim();
+      const md = s.slice(openIdx + 1, s.length - 1).trim();
+      if(sp && md.length <= 120){
+        return { head: sp, mood: md };
+      }
+    }
+  }
+  return { head: s, mood: '' };
+}
 
 function zzzParseStructuredDialogueLine(line){
-  const m = String(line || '').match(ZZZ_DIALOGUE_LINE_RE);
+  let raw = String(line || '').trim();
+  if(!raw) return null;
+  // Strip outer markdown blockquote / bullet / bold wrappers (e.g. `> ◆ ...`, `**◆ 铃：**「...」`)
+  raw = raw.replace(/^(?:[>|｜│┃]+\s*)+/, '').trim();
+  raw = raw.replace(/^(?:\*\*|__|\*)+\s*(?=[◆◇❖✦])/, '').trim();
+  if(!/^[◆◇❖✦]/.test(raw)) return null;
+  // Clean bold markers around colon before opening quote, e.g. `◆ 铃（喘息）：**「…」`
+  raw = raw.replace(/([：:])\s*(?:\*\*|__)+\s*(?=[「“『"])/, '$1 ');
+  const m = raw.match(ZZZ_DIALOGUE_LINE_RE);
   if(!m) return null;
-  let head = m[1].replace(/\*\*/g, '').trim();
-  let mood = '';
-  const mm = head.match(/^(.+?)\s*[（(]([^）)\n]{1,18})[）)]\s*$/);
-  if(mm){
-    head = mm[1].trim();
-    mood = mm[2].trim();
-  }
-  const quoteBody = (m[3] || '').trim();
-  if(!head || !quoteBody) return null;
+  const rawHead = (m[1] != null ? m[1] : m[2]) || '';
+  const openQ = m[3] || '「';
+  let rest = (m[4] || '').trim().replace(/(?:\*\*|__|\*)+\s*$/, '').trim();
+  // Strip a single trailing period outside the closing quote (e.g. `「…」.`)
+  rest = rest.replace(/[。．.]\s*$/, (hit, off, full) => {
+    const prev = off > 0 ? full.charAt(off - 1) : '';
+    return /[」”』"]/.test(prev) ? '' : hit;
+  }).trim();
+  if(!rest) return null;
+  const closeQ = rest.charAt(rest.length - 1);
+  if(!/[」”』"]/.test(closeQ)) return null;
+  // Reject mismatched ASCII quote vs corner quote, while allowing 「/『/“ minor cross-closing
+  if(openQ === '"' && closeQ !== '"') return null;
+  if(openQ !== '"' && closeQ === '"') return null;
+  const quoteBody = rest.slice(0, -1).trim();
+  if(!quoteBody) return null;
+  // Reject two separate same-type spoken blocks joined by narration in the middle
+  if(openQ === '「' && /」[^「]*「/.test(quoteBody)) return null;
+  if(openQ === '“' && /”[^“]*“/.test(quoteBody)) return null;
+
+  const splitRes = zzzSplitHeadAndMood(rawHead);
+  const head = splitRes.head;
+  const mood = splitRes.mood;
+  if(!head || head.length > 24) return null;
   const matchedRoster = matchAgentName(head);
   const info = matchedRoster ? ROSTER.find(r => r.name === matchedRoster) : null;
   return {
@@ -8346,8 +8400,8 @@ function zzzParseStructuredDialogueLine(line){
     color: info ? info.c : '#00e5ff',
     mood: mood,
     quote: quoteBody,
-    openQ: m[2] || '「',
-    closeQ: m[4] || '」'
+    openQ: openQ,
+    closeQ: closeQ
   };
 }
 
@@ -8798,7 +8852,8 @@ const ZZZ_BUBBLE_CSS = `
 .zzz-dlg-mood{
   font-size:10.5px!important;font-weight:700!important;color:var(--zzz-accent,#d8fa00)!important;
   background:rgba(12,13,18,0.78)!important;border:1px solid rgba(255,255,255,0.12)!important;
-  padding:1px 7px!important;border-radius:999px!important;
+  padding:2px 8px!important;border-radius:10px!important;
+  line-height:1.45!important;max-width:100%!important;word-break:break-word!important;
 }
 .zzz-dlg-card{
   position:relative!important;
@@ -9034,7 +9089,7 @@ function zzzTransformDialogueBubblesIn(textEl){
       }
       if(nextEl && nextEl.tagName === 'P' && !nextEl.closest('.zzz-dlg-bubble,.zzz-hud-anchor,.zzz-opt-anchor')){
         const nextTxt = (nextEl.innerText || nextEl.textContent || '').trim();
-        const bi = zzzIsBilingualPair(single.quote, nextTxt);
+        const bi = zzzIsBilingualPair(single.quote, nextTxt, single.speaker);
         if(bi){
           single.quote = bi.primary;
           single.translation = bi.trans;
@@ -9056,7 +9111,7 @@ function zzzTransformDialogueBubblesIn(textEl){
         if(parsed){
           let combinedRaw = ln;
           if(li + 1 < lines.length){
-            const bi = zzzIsBilingualPair(parsed.quote, lines[li + 1]);
+            const bi = zzzIsBilingualPair(parsed.quote, lines[li + 1], parsed.speaker);
             if(bi){
               parsed.quote = bi.primary;
               parsed.translation = bi.trans;
@@ -10387,8 +10442,8 @@ function vnRenderCurrentCue(instant){
     if(cue.faction){ spFac.textContent = cue.faction; spFac.style.display = 'inline'; }
     else spFac.style.display = 'none';
     if(spMood){
-      if(cue.mood){ spMood.textContent = cue.mood; spMood.style.display = 'inline'; }
-      else spMood.style.display = 'none';
+      if(cue.mood){ spMood.textContent = cue.mood; spMood.title = cue.mood; spMood.style.display = 'inline-block'; }
+      else { spMood.title = ''; spMood.style.display = 'none'; }
     }
   }else{
     np.classList.add('narration');
