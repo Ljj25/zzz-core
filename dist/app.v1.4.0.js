@@ -5520,6 +5520,7 @@ async function zzzHotSyncWorldbook(){
           const exist = zzzMatchCloudToLocalEntry(ce, byName, byUid);
           if(exist){
             let dirty = false;
+            const ext = ce.extensions || {};
             if(typeof ce.content === 'string' && exist.content !== ce.content){
               exist.content = ce.content;
               dirty = true;
@@ -5532,6 +5533,27 @@ async function zzzHotSyncWorldbook(){
                 else exist.keys = ce.keys.slice();
                 dirty = true;
               }
+            }
+            // Restore & enforce recursion guards and scan settings so green-light entries never cascade-trigger the entire lorebook
+            if(ext.exclude_recursion === true && !exist.excludeRecursion){
+              exist.excludeRecursion = true;
+              dirty = true;
+            }
+            if(ext.prevent_recursion === true && !exist.preventRecursion){
+              exist.preventRecursion = true;
+              dirty = true;
+            }
+            if(typeof ext.delay_until_recursion === 'boolean' && exist.delayUntilRecursion !== ext.delay_until_recursion){
+              exist.delayUntilRecursion = ext.delay_until_recursion;
+              dirty = true;
+            }
+            if(ext.scan_depth != null && exist.scanDepth !== ext.scan_depth){
+              exist.scanDepth = ext.scan_depth;
+              dirty = true;
+            }
+            if(typeof ext.ignore_budget === 'boolean' && exist.ignoreBudget !== ext.ignore_budget){
+              exist.ignoreBudget = ext.ignore_budget;
+              dirty = true;
             }
             if(dirty) updated++; else unchanged++;
           }else{
@@ -5552,9 +5574,10 @@ async function zzzHotSyncWorldbook(){
               order: Number.isFinite(Number(ce.insertion_order)) ? Number(ce.insertion_order) : 100,
               position: posNum,
               disable: !ce.enabled,
-              excludeRecursion: !!ext.exclude_recursion,
-              preventRecursion: !!ext.prevent_recursion,
-              delayUntilRecursion: false,
+              excludeRecursion: ext.exclude_recursion !== false,
+              preventRecursion: ext.prevent_recursion !== false,
+              delayUntilRecursion: !!ext.delay_until_recursion,
+              ignoreBudget: !!ext.ignore_budget,
               probability: Number.isFinite(Number(ext.probability)) ? Number(ext.probability) : 100,
               useProbability: ext.useProbability !== false,
               depth: Number.isFinite(Number(ext.depth)) ? Number(ext.depth) : 4,
@@ -5628,6 +5651,7 @@ async function zzzHotSyncWorldbook(){
           const exist = zzzMatchCloudToLocalEntry(ce, byName, byUid);
           if(exist){
             let dirty = false;
+            const ext = ce.extensions || {};
             if(typeof ce.content === 'string' && exist.content !== ce.content){
               exist.content = ce.content;
               dirty = true;
@@ -5644,6 +5668,40 @@ async function zzzHotSyncWorldbook(){
                   exist.keys = ce.keys.slice();
                   dirty = true;
                 }
+              }
+            }
+            // Enforce recursion protection on Channel 2 (both TH nested schema and flat schema)
+            if(isNestedSchema){
+              if(!exist.recursion || typeof exist.recursion !== 'object') exist.recursion = {};
+              if(ext.exclude_recursion === true && !exist.recursion.prevent_incoming){
+                exist.recursion.prevent_incoming = true;
+                dirty = true;
+              }
+              if(ext.prevent_recursion === true && !exist.recursion.prevent_outgoing){
+                exist.recursion.prevent_outgoing = true;
+                dirty = true;
+              }
+              if(ext.scan_depth != null && exist.strategy && exist.strategy.scan_depth !== ext.scan_depth){
+                exist.strategy.scan_depth = ext.scan_depth;
+                dirty = true;
+              }
+            }else{
+              if(!exist.extensions || typeof exist.extensions !== 'object') exist.extensions = {};
+              if(ext.exclude_recursion === true && !exist.extensions.exclude_recursion){
+                exist.extensions.exclude_recursion = true;
+                dirty = true;
+              }
+              if(ext.prevent_recursion === true && !exist.extensions.prevent_recursion){
+                exist.extensions.prevent_recursion = true;
+                dirty = true;
+              }
+              if(ce.use_regex === true && !exist.use_regex){
+                exist.use_regex = true;
+                dirty = true;
+              }
+              if(ext.scan_depth != null && exist.extensions.scan_depth !== ext.scan_depth){
+                exist.extensions.scan_depth = ext.scan_depth;
+                dirty = true;
               }
             }
             if(dirty) updated++; else unchanged++;
@@ -5663,7 +5721,13 @@ async function zzzHotSyncWorldbook(){
                 keys: Array.isArray(ce.keys) ? ce.keys.slice() : [],
                 keys_secondary: Object.assign({}, (newObj.strategy && newObj.strategy.keys_secondary) || {}, {
                   keys: Array.isArray(ce.secondary_keys) ? ce.secondary_keys.slice() : []
-                })
+                }),
+                scan_depth: ext.scan_depth != null ? ext.scan_depth : (newObj.strategy ? newObj.strategy.scan_depth : 'same_as_global')
+              });
+              newObj.recursion = Object.assign({}, newObj.recursion || {}, {
+                prevent_incoming: ext.exclude_recursion !== false,
+                prevent_outgoing: ext.prevent_recursion !== false,
+                delay_until: ext.delay_until_recursion ? 1 : null
               });
               newObj.position = Object.assign({}, newObj.position || {}, {
                 type: posTypeMap[ext.position] || 'at_depth',
@@ -5684,6 +5748,7 @@ async function zzzHotSyncWorldbook(){
                 enabled: !!ce.enabled,
                 constant: !!ce.constant,
                 selective: ce.selective !== false,
+                use_regex: ce.use_regex !== false,
                 insertion_order: Number.isFinite(Number(ce.insertion_order)) ? Number(ce.insertion_order) : 100,
                 position: ce.position || 'before_char',
                 extensions: ext

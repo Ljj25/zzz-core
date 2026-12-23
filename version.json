@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "appVersion": "1.4.0",
-  "appUrl": "dist/app.v1.4.0.js?v=b913b2a0",
-  "appSha256": "b913b2a075c61ec949e2f598b523704364ce2565339bcd9f92b02e6315e72b5c",
-  "appSize": 634012,
+  "appUrl": "dist/app.v1.4.0.js?v=81d8e069",
+  "appSha256": "81d8e069331e58d4e626f6a7b91c00a2ee36e50d23fa1fe5cfb95e370da5adf0",
+  "appSize": 637413,
   "greetingsVersion": "1.4.0",
   "greetingsUrl": "data/greetings.json?v=b12ab586",
   "greetingsCount": 20,
   "worldbookVersion": "1.4.0",
-  "worldbookUrl": "data/worldbook.json?v=44c190da",
+  "worldbookUrl": "data/worldbook.json?v=89e394d7",
   "worldbookCount": 117,
   "regexVersion": "1.4.0",
   "regexUrl": "data/regex.json?v=cd67cd57",
   "regexCount": 7,
-  "updatedAt": "2026-12-23T13:57:38+08:00",
-  "changelog": "v1.4.0 正式版：放宽对话气泡与剧场模式长神态括号/引号容错识别并优化长神态排版，同步修复连切开场白好感残留与全 66 位角色实机校对。"
+  "updatedAt": "2026-12-23T18:07:13+08:00",
+  "changelog": "v1.4.0 正式版：修复全部 117 条世界书防递归保护（prevent_recursion / exclude_recursion）与 use_regex 扩展字段并强化热更自动修复，防止绿灯条目递归触发全库。"
 }
