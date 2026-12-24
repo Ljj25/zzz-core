@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "version": "1.4.0",
-  "updatedAt": "2026-12-22T00:35:46+08:00",
-  "count": 7,
+  "version": "1.4.3",
+  "updatedAt": "2026-12-24T12:41:54+08:00",
+  "count": 8,
   "deprecatedIds": [],
   "items": [
     {
@@ -21,6 +21,23 @@
       "substituteRegex": 0,
       "minDepth": 2,
       "maxDepth": null
+    },
+    {
+      "id": "zzz-regex-strip-interknot-wi-05",
+      "scriptName": "绝区零_屏蔽绳网热帖防误触世界书绿灯(仅Prompt)",
+      "findRegex": "/(\\[\\s*InterKnot\\s*\\|)(?:(?!<\\/zzz_status>|\\[(?:Location|Character|HDD_Monitor|Thoughts|Desire|Appearance)\\|)[\\s\\S])*?\\]/gi",
+      "replaceString": "$1（上轮绳网热帖已折叠防误触，本轮请照常按格式输出新热帖与2~3条马甲跟帖 / 私密影像）]",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": false,
+      "promptOnly": true,
+      "runOnEdit": false,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": 1
     },
     {
       "id": "zzz-regex-clean-dup-01",
